@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Template</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-glow"></div>
+
+    <main class="container">
+        
+        <!-- Header / Hero Section -->
+        <section class="hero slide-up">
+  <div class="hero-card">
+    <div class="hero-left">
+      <h1 class="hero-name">
+        Hi, I'm Anh Tuấn
+        <span class="verified-badge"></span>
+      </h1>
+      <p class="hero-role">Graphic Designer</p>
+      <p class="hero-bio">
+        Là một chuyên viên thiết kế đồ họa, chuyên ngành trong lĩnh vực nhận diện thương hiệu và thiết kế bao bì. Nhiệm vụ 
+        và đam mê của mình chính là xây dựng và nâng cấp các dự án trở nên nổi bật và đặc biệt với các phong cách đa 
+        dạng, phong phú, nhằm mục đích chuyển đổi thông điệp một cách gần gủi và đáng nhớ với người dùng. Trong xã 
+        hội hiện đại ngày nay, mình tin rằng sự hoàn chỉnh chính là một trong nhiều yếu tố sẽ để lại ấn tượng mạnh cho các 
+        đối tượng khách hàng mà các doanh nghiệp cần phải có
+      </p>
+      <div class="social-links">
+        <a href="https://x.com/tuandess012" class="social-link">Twitter (X)</a>
+        <a href="https://www.behance.net/tuandessu012" class="social-link">Behance</a>
+        <a href="https://www.facebook.com/tuandessu012/" class="social-link">Facebook</a>
+        <a href="https://www.instagram.com/tuandessu/" class="social-link">Instagram</a>
+      </div>
+    </div>
+    <div class="avatar-container">
+      <img src="assets/avatar.jpg" alt="Avatar" class="avatar" />
+    </div>
+  </div>
+</section>
+
+
+        <!-- Experience Section -->
+        <section class="experience slide-up">
+            <h2 class="section-title">Experience</h2>
+            <div class="card-list">
+                <div class="card experience-card">
+                    <div class="card-header">
+                        <div class="role-company">
+                            <h3 class="role">DESIGNER - ENGLISH HOUSE AGENCY
+                        </div>
+                        <span class="date">2023 - 2025
+                    </div>
+                    <p class="description">Thiết kế bài đăng trên mạng xã hội và trang đích trên các nền tảng trực tuyến. Phối 
+                                             hợp với đội ngũ sản xuất để thiết kế và tạo ra các video mới, video ngắn và nội 
+                                            dung. Chụp ảnh và chỉnh sửa hình ảnh, thiết kế Typography và bố cục layout.
+                </div>
+                
+                <div class="card experience-card">
+                    <div class="card-header">
+                        <div class="role-company">
+                            <h3 class="role">DESIGNER - VCDC AGENCY
+                        </div>
+                        <span class="date">2019 - 2022</span>
+                    </div>
+                    <p class="description">Thiết kế các bài đăng trên mạng xã hội, trang đích (Landing Pages) trên các nền 
+                                            tảng trực tuyến. Phối hợp với đội ngũ sản xuất để thiết kế và tạo ra các sản phẩm 
+                                            mới, bao bì, hàng hóa,... Lên kế hoạch thiết kế cho khách hàng. Chụp ảnh và chỉnh 
+                                            sửa hình ảnh, thiết kế Typography và bố cục.
+                </div>
+
+            <div class="card experience-card">
+                    <div class="card-header">
+                        <div class="role-company">
+                            <h3 class="role">DESIGNER - ECOTHERM AGENCY
+                        </div>
+                        <span class="date">2019 - 2022</span>
+                    </div>
+                    <p class="description">Thiết kế thương hiệu, Catalogue, hình ảnh 3d sản phẩm Phối hợp với đội ngũ sản 
+                                            xuất để thiết kế và tạo ra các sản phẩm mới, bao bì, hàng hóa,... Lên kế hoạch thiết 
+                                            kế cho khách hàng. Chụp ảnh và chỉnh sửa hình ảnh, thiết kế Typography và bố 
+                                            cục cho các bài đăng Social Post.
+                </div>
+
+        </section>
+        
+
+        <!-- Skills Section -->
+        <section class="skills slide-up">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-pill">JavaScript</div>
+                <div class="skill-pill">React</div>
+                <div class="skill-pill">TypeScript</div>
+                <div class="skill-pill">Node.js</div>
+                <div class="skill-pill">CSS / SCSS</div>
+                <div class="skill-pill">Framer Motion</div>
+                <div class="skill-pill">UI/UX Design</div>
+                <div class="skill-pill">Git</div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="projects slide-up">
+            <h2 class="section-title">Selected Projects</h2>
+            <div class="project-grid">
+                
+                <!-- Project 1 -->
+                <div class="card project-card">
+                    <div class="project-image-placeholder project-1-bg">
+                        <!-- We will add a nice gradient or image here via CSS -->
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title">E-Commerce Platform</h3>
+                        <p class="project-desc">A modern e-commerce solution built with Next.js and Stripe integration.</p>
+                        <button class="view-btn" onclick="openModal('project1')">View Images</button>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="card project-card">
+                    <div class="project-image-placeholder project-2-bg"></div>
+                    <div class="project-info">
+                        <h3 class="project-title">Task Management App</h3>
+                        <p class="project-desc">A collaborative productivity tool featuring real-time updates and drag-and-drop boards.</p>
+                        <button class="view-btn" onclick="openModal('project2')">View Images</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer slide-up">
+            <p>© 2026 Your Name. Crafted with care.</p>
+        </footer>
+
+    </main>
+
+    <!-- Image Gallery Modal -->
+    <div id="imageModal" class="modal">
+        <div class="modal-backdrop" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">✕</button>
+            <div class="modal-images" id="modalImageContainer">
+                <!-- Images will be injected here by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
