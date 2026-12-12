@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio thiết kế</title>
+<meta name="description" content="Portfolio thiết kế đồ hoạ và thương hiệu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+  /* ========== MÀU SẮC & FONT — sửa ở đây ========== */
+  :root {
+    --paper: #f4f4f1;   /* nền */
+    --card:  #ffffff;   /* nền thẻ / menu */
+    --ink:   #16161d;   /* chữ chính */
+    --mute:  #6d6d78;   /* chữ phụ */
+    --line:  #d9d9d2;   /* đường viền */
+    --accent:#4a51d1;   /* màu nhấn */
+    --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+    --font-body: "Be Vietnam Pro", system-ui, sans-serif;
+  }
+  [data-theme="dark"] {
+    --paper: #14141a; --card: #1d1d25; --ink: #f1f1ee;
+    --mute: #9a9aa6; --line: #2e2e38; --accent: #7b86ff;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { background: var(--paper); color: var(--ink); font: 400 16px/1.65 var(--font-body); -webkit-font-smoothing: antialiased; transition: background .3s, color .3s; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 48px); }
+  section { padding: clamp(56px, 9vw, 112px) 0; }
+  h2 { font: 600 clamp(1.8rem, 4vw, 2.8rem)/1.1 var(--font-display); letter-spacing: -.02em; }
+
+  /* ---------- Menu ---------- */
+  header { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--paper) 85%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font: 700 1.2rem var(--font-display); letter-spacing: -.02em; }
+  nav { display: flex; align-items: center; gap: clamp(14px, 2.6vw, 30px); font-size: .92rem; }
+  nav a { color: var(--mute); padding: 4px 0; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
+  nav a:hover, nav a.active { color: var(--ink); border-color: var(--accent); }
+  .icon-btn { background: none; border: 1px solid var(--line); border-radius: 50%; width: 36px; height: 36px; cursor: pointer; display: grid; place-items: center; }
+  .icon-btn:hover { border-color: var(--accent); }
+  .menu-btn { display: none; }
+  @media (max-width: 720px) {
+    .menu-btn { display: grid; }
+    nav { position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 0; background: var(--paper); border-bottom: 1px solid var(--line); padding: 8px clamp(18px,4vw,48px) 16px; display: none; }
+    nav.open { display: flex; }
+    nav a { padding: 12px 0; width: 100%; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding-top: clamp(56px, 10vw, 140px); }
+  .hero h1 { font: 700 clamp(2.6rem, 8.5vw, 7rem)/1 var(--font-display); letter-spacing: -.04em; max-width: 14ch; }
+  .hero h1 .role { color: var(--accent); display: inline-block; min-width: 1ch; }
+  .hero p { margin-top: 28px; max-width: 52ch; color: var(--mute); font-size: 1.08rem; }
+  .cta { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 12px 24px; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; font-size: .95rem; transition: background .2s, color .2s, border-color .2s; }
+  .btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  /* ---------- Dự án ---------- */
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 32px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; font-size: .85rem; cursor: pointer; transition: all .2s; }
+  .chip:hover { border-color: var(--accent); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .works { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 28px 20px; }
+  .work { cursor: pointer; text-align: left; background: none; border: 0; padding: 0; display: block; width: 100%; }
+  .work .thumb { aspect-ratio: 4/3; border-radius: 10px; overflow: hidden; background: var(--line); }
+  .work img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+  .work:hover img { transform: scale(1.04); }
+  .work h3 { margin-top: 12px; font: 600 1.1rem var(--font-display); }
+  .work p { color: var(--mute); font-size: .88rem; }
+
+  /* ---------- Dịch vụ ---------- */
+  .services { margin-top: 36px; border-top: 1px solid var(--line); }
+  .svc { border-bottom: 1px solid var(--line); }
+  .svc button { width: 100%; background: none; border: 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; text-align: left; font: 500 clamp(1.1rem, 2.4vw, 1.5rem) var(--font-display); }
+  .svc button:hover { color: var(--accent); }
+  .svc .plus { transition: transform .25s; font-size: 1.5rem; line-height: 1; }
+  .svc[data-open="true"] .plus { transform: rotate(45deg); }
+  .svc .body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+  .svc[data-open="true"] .body { grid-template-rows: 1fr; }
+  .svc .body > div { overflow: hidden; }
+  .svc .body p { padding-bottom: 22px; color: var(--mute); max-width: 60ch; }
+
+  /* ---------- Giới thiệu ---------- */
+  .about { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(28px, 6vw, 8px); align-items: start; }
+  .about .photo { aspect-ratio: 4/5; border-radius: 10px; overflow: hidden; background: var(--line); }
+  .about .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .about p { color: var(--mute); margin-top: 20px; max-width: 58ch; }
+  .facts { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; }
+  .facts b { display: block; font: 700 2rem var(--font-display); }
+  .facts span { color: var(--mute); font-size: .88rem; }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; } .about .photo { max-width: 360px; } }
+
+  /* ---------- Liên hệ ---------- */
+  .contact { text-align: left; }
+  .contact .mail { display: inline-block; margin-top: 20px; font: 600 clamp(1.6rem, 6vw, 4rem)/1.1 var(--font-display); letter-spacing: -.03em; border-bottom: 3px solid var(--accent); cursor: pointer; background: none; border-top: 0; border-left: 0; border-right: 0; padding: 0 0 4px; }
+  .contact .mail:hover { color: var(--accent); }
+  .contact .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 20px; color: var(--mute); }
+  .contact .links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--mute); font-size: .85rem; }
+
+  /* ---------- Cửa sổ xem dự án ---------- */
+  .modal { position: fixed; inset: 0; z-index: 50; display: none; background: rgba(10,10,16,.6); overflow-y: auto; padding: clamp(0px, 3vw, 40px); }
+  .modal.open { display: block; }
+  .sheet { background: var(--card); max-width: 960px; margin: 0 auto; border-radius: 14px; padding: clamp(18px, 4vw, 40px); position: relative; }
+  .sheet .x { position: absolute; top: 14px; right: 14px; }
+  .sheet h2 { padding-right: 48px; }
+  .meta { color: var(--mute); margin-top: 6px; font-size: .92rem; }
+  .sheet .desc { margin-top: 18px; max-width: 62ch; color: var(--mute); }
+  .tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags span { border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; font-size: .8rem; }
+  .shots { margin-top: 24px; display: grid; gap: 16px; }
+  .shots img { width: 100%; border-radius: 8px; display: block; background: var(--line); }
+  .pager { margin-top: 28px; display: flex; justify-content: space-between; }
+
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: var(--ink); color: var(--paper); padding: 10px 20px; border-radius: 999px; font-size: .9rem; opacity: 0; pointer-events: none; transition: all .3s; z-index: 60; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" id="brand"></a>
+    <nav id="nav">
+      <a href="#works">Dự án</a>
+      <a href="#services">Dịch vụ</a>
+      <a href="#about">Giới thiệu</a>
+      <a href="#contact">Liên hệ</a>
+    </nav>
+    <div style="display:flex; gap:8px">
+      <button class="icon-btn" id="theme" aria-label="Đổi giao diện sáng/tối">◐</button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero"><div class="wrap">
+    <h1>Mình là <span id="hName"></span> <span class="role" id="role"></span></h1>
+    <p id="hIntro"></p>
+    <div class="cta">
+      <a class="btn" href="#works">Xem dự án</a>
+      <a class="btn ghost" href="#contact">Liên hệ</a>
+    </div>
+  </div></section>
+
+  <section id="works"><div class="wrap">
+    <div class="head">
+      <h2>Dự án chọn lọc</h2>
+      <div class="filters" id="filters" role="group" aria-label="Lọc dự án"></div>
+    </div>
+    <div class="works" id="worksGrid"></div>
+  </div></section>
+
+  <section id="services"><div class="wrap">
+    <h2>Mình có thể giúp gì</h2>
+    <div class="services" id="svcList"></div>
+  </div></section>
+
+  <section id="about"><div class="wrap about">
+    <div class="photo"><img id="aboutImg" alt="Ảnh chân dung"></div>
+    <div>
+      <h2>Giới thiệu</h2>
+      <p id="aboutText"></p>
+      <div class="facts" id="facts"></div>
+    </div>
+  </div></section>
+
+  <section id="contact" class="contact"><div class="wrap">
+    <h2>Cùng làm việc nhé</h2>
+    <button class="mail" id="mail" title="Bấm để sao chép email"></button>
+    <div class="links" id="links"></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">© <span id="year"></span> <span id="fName"></span></div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Chi tiết dự án">
+  <div class="sheet">
+    <button class="icon-btn x" id="mClose" aria-label="Đóng">×</button>
+    <h2 id="mTitle"></h2>
+    <p class="meta" id="mMeta"></p>
+    <p class="desc" id="mDesc"></p>
+    <div class="tags" id="mTags"></div>
+    <div class="shots" id="mShots"></div>
+    <div class="pager">
+      <button class="btn ghost" id="mPrev">← Dự án trước</button>
+      <button class="btn ghost" id="mNext">Dự án sau →</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =====================================================
+   NỘI DUNG WEBSITE — chỉ cần sửa khối CONFIG này
+   - Ảnh: bỏ vào thư mục images/ rồi ghi đường dẫn.
+   - Chưa có ảnh thì trang tự hiện hình tạm thay thế.
+   ===================================================== */
+const CONFIG = {
+  name: "Tuấn Anh",
+  roles: ["Graphic Designer"],   // chữ tự đổi ở phần đầu trang
+  intro: "Mình thiết kế nhận diện thương hiệu, ấn phẩm và nội dung mạng xã hội, ưu tiên sự rõ ràng và dễ dùng.",
+  email: "tuandessu012@gmail.com",
+  socials: [
+    { label: "Behance",   url: "https://www.behance.net/tuandessu012" },
+    { label: "Instagram", url: "https://www.instagram.com/" },
+    { label: "Facebook",  url: "https://www.facebook.com/" },
+  ],
+  about: {
+    photo: "images/AVATAR/about me.png",
+    text: "Xin chào, mình là Tuấn, là một chuyên viên thiết kế đồ họa ở thành phố chí minh với 2 năm kinh nghiệm trong lĩnh vực social media, branding và packaging... Đã từng tham gia làm trong các công ty agency và các dự án freelance cá nhân, mình luôn tập trung tạo nên những giải pháp thiết kế mang lại sự cân bằng giữa tính thẫm mỹ và hiệu quả giao tiếp với các đối tượng khách hàng. Được tạo nên niềm cảm hứng từ các phương diện truyền thống và hiện đại, mục tiêu của mình chính là mang lại chiều sâu, xúc cảm và phổ cập truyền thông cho các dự án.",
+    facts: [ { n: "4+", t: "năm kinh nghiệm" }, { n: "50+", t: "dự án hoàn thành" }, { n: "20+", t: "khách hàng" } ],
+},
+  services: [
+    { title: "Nhận diện thương hiệu", text: "Logo, bảng màu, font chữ và bộ quy chuẩn sử dụng cho thương hiệu." },
+    { title: "Thiết kế mạng xã hội",  text: "Bộ bài đăng, banner, ảnh bìa và template đồng bộ để đăng đều tay." },
+    { title: "Ấn phẩm & bao bì",      text: "Poster, menu, catalogue, bao bì sản phẩm, sẵn file in." },
+    { title: "Thiết kế website",      text: "Giao diện landing page và portfolio gọn gàng, dễ xem trên điện thoại." },
+  ],
+  projects: [
+    { title: "A",    category: "Thương hiệu", year: "2026", cover: "images/CONNECT/01-roblox.png",
+      desc: "Bộ nhận diện cho trung tâm ngoại ngữ: logo, màu sắc, mẫu bài đăng.", tags: ["Logo", "Branding"], images: ["images/CONNECT/01-roblox.png", "images/CONNECT/2.jpg", "images/CONNECT/3.jpg", "images/CONNECT/4.jpg", "images/CONNECT/5.jpg"] },
+      { title: "B",    category: "Thương hiệu", year: "2026", cover: "images/CONNECT/01-roblox.png",
+      desc: "Bộ nhận diện cho trung tâm ngoại ngữ: logo, màu sắc, mẫu bài đăng.", tags: ["Logo", "Branding"], images: ["images/CONNECT/01-roblox.png", "images/CONNECT/2.jpg", "images/CONNECT/3.jpg", "images/CONNECT/4.jpg", "images/CONNECT/5.jpg"] },
+    { title: "Bình giữ nhiệt Capypara", category: "Bao bì", year: "2026", cover: "images/p2.jpg",
+      desc: "Thiết kế bài đăng vuông cho dòng bình giữ nhiệt phong cách hoạt hình.", tags: ["Social", "Sản phẩm"], images: ["images/CONNECT/01-roblox.png", "images/CONNECT/2.jpg", "images/CONNECT/3.jpg", "images/CONNECT/4.jpg", "images/CONNECT/5.jpg"] },
+    { title: "Bộ sưu tập áo Gen Z",   category: "Social Media", year: "2026", cover: "images/p3.jpg",
+      desc: "Slogan và đồ hoạ in áo mang thông điệp cổ vũ, yêu thương.", tags: ["Typography", "Apparel"], images: ["images/CONNECT/01-roblox.png", "images/CONNECT/2.jpg", "images/CONNECT/3.jpg", "images/CONNECT/4.jpg", "images/CONNECT/5.jpg"] },
+    { title: "Poster sự kiện",        category: "Social Media", year: "2025", cover: "images/p5.jpg",
+      desc: "Poster và bộ ấn phẩm cho sự kiện cộng đồng.", tags: ["Poster", "Print"], images: ["images/CONNECT/01-roblox.png", "images/CONNECT/2.jpg", "images/CONNECT/3.jpg", "images/CONNECT/4.jpg", "images/CONNECT/5.jpg"] },
+  ],
+};
+
+/* ============== Từ đây trở xuống không cần sửa ============== */
+const $ = (s) => document.querySelector(s);
+const PAL = [["#dfe2ff","#2f3bff","#16161d"],["#ffe3d6","#e8663a","#3b1d12"],["#d9efe4","#2f9a6b","#12302a"],["#f1e6ff","#8a4ff0","#26134a"]];
+function ph(i, label = "") {
+  const [a, b, c] = PAL[i % PAL.length];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="300" fill="${a}"/><circle cx="${110 + (i * 47) % 180}" cy="120" r="70" fill="${b}"/>
+    <rect x="${180 - (i * 13) % 60}" y="150" width="170" height="170" rx="18" fill="${c}"/></svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+const withFallback = (img, i) => { img.onerror = function () { this.onerror = null; this.src = ph(i); }; return img; };
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); }
+
+// Nội dung chung
+document.title = `${CONFIG.name} — Portfolio thiết kế`;
+$("#brand").textContent = CONFIG.name; $("#fName").textContent = CONFIG.name;
+$("#hName").textContent = CONFIG.name; $("#hIntro").textContent = CONFIG.intro;
+$("#year").textContent = new Date().getFullYear();
+$("#mail").textContent = CONFIG.email;
+$("#mail").onclick = () => { navigator.clipboard?.writeText(CONFIG.email).then(() => toast("Đã sao chép email"), () => location.href = "mailto:" + CONFIG.email); };
+$("#links").innerHTML = `<a href="mailto:${CONFIG.email}">Gửi email</a>` + CONFIG.socials.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`).join("");
+$("#aboutText").textContent = CONFIG.about.text;
+withFallback($("#aboutImg"), 2).src = CONFIG.about.photo;
+$("#facts").innerHTML = CONFIG.about.facts.map(f => `<div><b>${f.n}</b><span>${f.t}</span></div>`).join("");
+
+// Chữ đổi nghề nghiệp
+(function () {
+  const el = $("#role"); let i = 0;
+  el.textContent = CONFIG.roles[0];
+  if (CONFIG.roles.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  setInterval(() => { i = (i + 1) % CONFIG.roles.length; el.textContent = CONFIG.roles[i]; }, 2400);
+})();
+
+// Dịch vụ (mở/đóng)
+$("#svcList").innerHTML = CONFIG.services.map((s, i) => `
+  <div class="svc" data-open="false">
+    <button aria-expanded="false" aria-controls="svc${i}">${s.title}<span class="plus">+</span></button>
+    <div class="body" id="svc${i}"><div><p>${s.text}</p></div></div>
+  </div>`).join("");
+document.querySelectorAll(".svc button").forEach(b => b.onclick = () => {
+  const box = b.parentElement, open = box.dataset.open !== "true";
+  box.dataset.open = open; b.setAttribute("aria-expanded", open);
+});
+
+// Dự án + bộ lọc
+let current = "Tất cả", visible = [], idx = 0;
+function buildFilters() {
+  const cats = ["Tất cả", ...new Set(CONFIG.projects.map(p => p.category))];
+  const el = $("#filters"); el.innerHTML = "";
+  cats.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = c; b.setAttribute("aria-pressed", c === current);
+    b.onclick = () => { current = c; el.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b)); renderWorks(); };
+    el.appendChild(b);
+  });
+}
+function renderWorks() {
+  visible = CONFIG.projects.map((p, i) => ({ ...p, i })).filter(p => current === "Tất cả" || p.category === current);
+  const grid = $("#worksGrid"); grid.innerHTML = "";
+  visible.forEach((p, n) => {
+    const b = document.createElement("button");
+    b.className = "work";
+    b.innerHTML = `<div class="thumb"><img loading="lazy" alt="${p.title}"></div><h3>${p.title}</h3><p>${p.category} · ${p.year}</p>`;
+    withFallback(b.querySelector("img"), p.i).src = p.cover;
+    b.onclick = () => openProject(n);
+    grid.appendChild(b);
+  });
+}
+
+// Cửa sổ chi tiết dự án
+const modal = $("#modal");
+function showProject() {
+  const p = visible[idx];
+  $("#mTitle").textContent = p.title;
+  $("#mMeta").textContent = `${p.category} · ${p.year}`;
+  $("#mDesc").textContent = p.desc;
+  $("#mTags").innerHTML = (p.tags || []).map(t => `<span>${t}</span>`).join("");
+  const imgs = p.images && p.images.length ? p.images : [p.cover];
+  $("#mShots").innerHTML = "";
+  imgs.forEach(src => { const im = withFallback(document.createElement("img"), p.i); im.alt = p.title; im.src = src; $("#mShots").appendChild(im); });
+  modal.scrollTop = 0;
+}
+function openProject(n) { idx = n; showProject(); modal.classList.add("open"); document.body.style.overflow = "hidden"; }
+function closeProject() { modal.classList.remove("open"); document.body.style.overflow = ""; }
+function step(d) { idx = (idx + d + visible.length) % visible.length; showProject(); }
+$("#mClose").onclick = closeProject;
+$("#mPrev").onclick = () => step(-1); $("#mNext").onclick = () => step(1);
+modal.onclick = (e) => { if (e.target === modal) closeProject(); };
+document.addEventListener("keydown", (e) => {
+  if (!modal.classList.contains("open")) return;
+  if (e.key === "Escape") closeProject();
+  if (e.key === "ArrowLeft") step(-1);
+  if (e.key === "ArrowRight") step(1);
+});
+
+// Menu di động, sáng/tối, đánh dấu mục đang xem
+$("#menuBtn").onclick = () => $("#nav").classList.toggle("open");
+$("#nav").addEventListener("click", (e) => { if (e.target.tagName === "A") $("#nav").classList.remove("open"); });
+const root = document.documentElement;
+try { const s = localStorage.getItem("theme"); if (s) root.dataset.theme = s; } catch (e) {}
+$("#theme").onclick = () => {
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  root.dataset.theme = next; try { localStorage.setItem("theme", next); } catch (e) {}
+};
+const links = [...document.querySelectorAll("nav a")];
+const io = new IntersectionObserver((entries) => entries.forEach(en => {
+  if (en.isIntersecting) links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+}), { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll("section[id]").forEach(s => io.observe(s));
+
+buildFilters(); renderWorks();
+</script>
+</body>
+</html>
